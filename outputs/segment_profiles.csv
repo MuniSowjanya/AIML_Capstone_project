@@ -1,0 +1,5 @@
+segment_id,subscriber_count,churn_rate,mean_tenure_months,mean_hours_watched_per_week,mean_monthly_recharge_inr,segment_name,recommended_action
+0,593,0.224283305227656,23.58347386172007,7.077065767284991,301.3254637436762,Newer Subscribers,Use a low-commitment starter offer to build viewing and renewal habits.
+1,543,0.13443830570902393,34.16206261510129,22.238858195211787,559.7274401473296,Steady Viewers,Promote relevant content bundles to strengthen routine engagement.
+2,480,0.10625,34.202083333333334,33.638958333333335,942.3229166666666,Premium,Provide a loyalty upgrade or premium add-on to protect high-value spend.
+3,784,0.3278061224489796,6.316326530612245,14.85076530612245,513.5076530612245,At-Risk,Offer a targeted save plan and proactive support before the next renewal.

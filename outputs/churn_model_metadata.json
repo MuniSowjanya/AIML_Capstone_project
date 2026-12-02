@@ -1,0 +1,5 @@
+{
+  "selected_model": "random_forest",
+  "validation_threshold": 0.2,
+  "validation_cost_inr": 55200
+}

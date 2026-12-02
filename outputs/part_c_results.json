@@ -1,0 +1,196 @@
+{
+  "cluster_evaluation": [
+    {
+      "k": 2,
+      "inertia": 3728.218940329596,
+      "silhouette": 0.4199240208026058
+    },
+    {
+      "k": 3,
+      "inertia": 2812.9584028708805,
+      "silhouette": 0.3463761200943379
+    },
+    {
+      "k": 4,
+      "inertia": 2193.9331750253696,
+      "silhouette": 0.3400109580284944
+    },
+    {
+      "k": 5,
+      "inertia": 1781.0921278785058,
+      "silhouette": 0.3433652794755344
+    },
+    {
+      "k": 6,
+      "inertia": 1502.4758191592905,
+      "silhouette": 0.34402889184125757
+    },
+    {
+      "k": 7,
+      "inertia": 1292.8304309709115,
+      "silhouette": 0.3638109368290012
+    },
+    {
+      "k": 8,
+      "inertia": 1191.416877948094,
+      "silhouette": 0.3355320518462635
+    }
+  ],
+  "selected_k": 4,
+  "selection_rationale": "K=4 balances the diminishing inertia improvements beyond four clusters with silhouette scores comparable to K=3 and K=5, while producing four interpretable, actionable subscriber groups.",
+  "segment_profiles": [
+    {
+      "segment_id": 0,
+      "subscriber_count": 593,
+      "churn_rate": 0.224283305227656,
+      "mean_tenure_months": 23.58347386172007,
+      "mean_hours_watched_per_week": 7.077065767284991,
+      "mean_monthly_recharge_inr": 301.3254637436762,
+      "segment_name": "Newer Subscribers",
+      "recommended_action": "Use a low-commitment starter offer to build viewing and renewal habits."
+    },
+    {
+      "segment_id": 1,
+      "subscriber_count": 543,
+      "churn_rate": 0.13443830570902393,
+      "mean_tenure_months": 34.16206261510129,
+      "mean_hours_watched_per_week": 22.238858195211787,
+      "mean_monthly_recharge_inr": 559.7274401473296,
+      "segment_name": "Steady Viewers",
+      "recommended_action": "Promote relevant content bundles to strengthen routine engagement."
+    },
+    {
+      "segment_id": 2,
+      "subscriber_count": 480,
+      "churn_rate": 0.10625,
+      "mean_tenure_months": 34.202083333333334,
+      "mean_hours_watched_per_week": 33.638958333333335,
+      "mean_monthly_recharge_inr": 942.3229166666666,
+      "segment_name": "Premium",
+      "recommended_action": "Provide a loyalty upgrade or premium add-on to protect high-value spend."
+    },
+    {
+      "segment_id": 3,
+      "subscriber_count": 784,
+      "churn_rate": 0.3278061224489796,
+      "mean_tenure_months": 6.316326530612245,
+      "mean_hours_watched_per_week": 14.85076530612245,
+      "mean_monthly_recharge_inr": 513.5076530612245,
+      "segment_name": "At-Risk",
+      "recommended_action": "Offer a targeted save plan and proactive support before the next renewal."
+    }
+  ],
+  "new_subscriber_assignment": {
+    "features": {
+      "tenure_months": 4.0,
+      "hours_watched_per_week": 15.0,
+      "monthly_recharge_inr": 520.0
+    },
+    "distances_by_segment_id": {
+      "0": 1.7082664758029578,
+      "1": 2.0936650109779604,
+      "2": 3.1170353547743073,
+      "3": 0.15294718585367348
+    },
+    "segment_id": 3,
+    "segment_name": "At-Risk"
+  },
+  "correlation_matrix": {
+    "hours_watched_per_week": {
+      "hours_watched_per_week": 1.0,
+      "hd_hours_per_week": 0.9788028063238217,
+      "sports_hours_per_week": 0.9469007133701174,
+      "channels_watched": 0.9378396051698829
+    },
+    "hd_hours_per_week": {
+      "hours_watched_per_week": 0.9788028063238217,
+      "hd_hours_per_week": 1.0,
+      "sports_hours_per_week": 0.9266893059580039,
+      "channels_watched": 0.9208447778701108
+    },
+    "sports_hours_per_week": {
+      "hours_watched_per_week": 0.9469007133701174,
+      "hd_hours_per_week": 0.9266893059580039,
+      "sports_hours_per_week": 1.0,
+      "channels_watched": 0.8913728774497703
+    },
+    "channels_watched": {
+      "hours_watched_per_week": 0.9378396051698829,
+      "hd_hours_per_week": 0.9208447778701108,
+      "sports_hours_per_week": 0.8913728774497703,
+      "channels_watched": 1.0
+    }
+  },
+  "correlations_abs_greater_than_0_9": [
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "hd_hours_per_week",
+      "correlation": 0.9788028063238217
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "sports_hours_per_week",
+      "correlation": 0.9469007133701174
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.9378396051698829
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "sports_hours_per_week",
+      "correlation": 0.9266893059580039
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.9208447778701108
+    }
+  ],
+  "spend_model": {
+    "train_rows": 1508,
+    "test_rows": 378,
+    "linear_regression": {
+      "test": {
+        "test_r2": 0.9929951843387629,
+        "test_mae": 20.156735059801697,
+        "test_rmse": 24.70148053803649
+      }
+    },
+    "ridge": {
+      "best_alpha": 0.01,
+      "cv_r2": 0.9941145214761355,
+      "test": {
+        "test_r2": 0.9929954387100552,
+        "test_mae": 20.156357101031823,
+        "test_rmse": 24.701032031974737
+      }
+    },
+    "lasso": {
+      "best_alpha": 0.1,
+      "cv_r2": 0.9941211630059918,
+      "test": {
+        "test_r2": 0.9930250563326836,
+        "test_mae": 20.113493930121134,
+        "test_rmse": 24.648754608626472
+      }
+    },
+    "lasso_zero_coefficients": [
+      "tenure_months",
+      "hours_watched_per_week",
+      "channels_watched"
+    ],
+    "hours_coefficient_stability_std_ddof0": {
+      "linear_regression": 1.9451437152262778,
+      "ridge_alpha_30": 0.8955216720012226
+    }
+  },
+  "retention": {
+    "test_subscriber_count": 480,
+    "total_revenue_at_risk_inr": 62077.622654050894,
+    "actual_churn_count": 103,
+    "churn_model": "random_forest",
+    "churn_validation_threshold": 0.2
+  }
+}
