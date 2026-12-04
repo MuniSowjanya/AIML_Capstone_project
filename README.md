@@ -14,7 +14,7 @@ Use Python 3.11 or 3.12. From PowerShell, run these commands from the repository
 4. Audit, clean, and store Part A: `.\.venv\Scripts\python.exe .\part_a.py`
 5. Build and evaluate Part B: `.\.venv\Scripts\python.exe .\part_b.py`
 6. Build Part C segments and spend model: `.\.venv\Scripts\python.exe .\part_c.py`
-7. Copy the assignment-supplied, unmodified `mock_llm.py` into the repository root.
+7. Verify that the assignment-supplied, unmodified `mock_llm.py` is present in the repository root.
 8. Run Part D ticket and retrieval evaluations: `.\.venv\Scripts\python.exe .\part_d.py`
 9. Generate retention briefs: `.\.venv\Scripts\python.exe .\copilot.py`
 
@@ -343,7 +343,7 @@ This priority list is built from test-set subscribers whose outcomes are already
 
 ## Part D
 
-The supplied, unmodified `mock_llm.py` provides deterministic, offline chat-completion responses. The client in `llm_client.py` uses its documented URL, request shape, and mock-safe Bearer header; no live API was used.
+The supplied, unmodified `mock_llm.py` provides deterministic, offline chat-completion responses. The client in `llm_client.py` uses its documented URL, request shape, and mock-safe Bearer header; no live API was used. The results below are from the recorded local evaluation run.
 
 ### Ticket classification and extraction
 
@@ -369,6 +369,8 @@ With 200-character chunks and 30-character overlap, the index contained 25 chunk
 
 The copilot regenerated and checked risk scores for the top 15 rows in `outputs/retention_priority.csv`, then validated each response against the brief schema and policy filenames. It produced 14 High-risk and one Medium-risk brief. High-risk recommended actions were: auto-renew setup call and seven-day grace extension (4); 15% loyalty discount on the next three recharges (4); and free add-on pack for two months (6). The Medium-risk subscriber was told to keep monitoring, with no retention offer. The 15 validated records are in `outputs/retention_briefs.jsonl`.
 
+The reported risk and offer counts describe this generated run. They should be read together with the corresponding subscriber-level probabilities and the rules in `data/policies/retention_offers_policy.txt`; counts can change if the model/library build or risk cutoffs change. The policy file, rather than the illustrative counts in this README, is the source of truth for each brief's permitted action.
+
 ## Limitations and Next Steps
 
 - The generated subscriber and ticket data are synthetic. Model performance and policy answers do not establish expected performance on real Tata Play customers or production support tickets.
@@ -378,3 +380,4 @@ The copilot regenerated and checked risk scores for the top 15 rows in `outputs/
 - The retention-priority demonstration ranks known test-set subscribers whose outcomes are already available; it is illustrative and not a live forecast.
 - Part D uses the supplied deterministic mock model and synthetic policy/ticket cases. Its scores do not estimate the accuracy, groundedness, or reliability of a production language model; evaluate with representative human-reviewed cases before deployment.
 - The RAG expected-fact score is not perfect: the expected fact was present in 11/12 retrieved contexts and reproduced in 8/12 generated answers with 200/30 chunking. Policy retrieval and answer citation/fact validation need further evaluation.
+- The retrieval abstention threshold has only a narrow separation margin in this evaluation. The lowest answerable top-1 similarity was 0.3340 and the highest unanswerable similarity was 0.3037, around the selected 0.3188 threshold. This small gap may not hold for new questions or policy wording, so the threshold needs validation on a larger, independently reviewed evaluation set.
